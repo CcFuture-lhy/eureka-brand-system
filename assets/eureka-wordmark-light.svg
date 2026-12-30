@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 110" width="420" height="110" role="img" aria-label="eureka wordmark light">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700&amp;display=swap');
+    .wm { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-weight: 700; font-size: 86px; letter-spacing: -0.04em; fill: #F6F5F0; }
+  </style>
+  <text x="22" y="80" class="wm">eureka</text>
+  <circle cx="386" cy="73" r="6.5" fill="#E39A74"/>
+</svg>

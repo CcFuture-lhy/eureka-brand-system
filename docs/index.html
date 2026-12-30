@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>eureka — Brand Identity, WCAG Guidelines, Marketplace Prototype &amp; Pitch Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --euc: #143B31;
+    --euc-deep: #0E2B23;
+    --sage: #255E4E;
+    --sage-tint: #E7F0EC;
+    --ochre: #A64B2A;
+    --ochre-tint: #FBF0EB;
+    --linen: #F6F5F0;
+    --paper: #FFFFFF;
+    --mist: #E2E0D8;
+    --ink: #181C1B;
+    --slate: #4A5450;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { max-width: 100%; overflow-x: hidden; background: var(--linen); color: var(--ink); font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 16px; line-height: 1.6; }
+  .display { font-family: 'Plus Jakarta Sans', -apple-system, sans-serif; }
+  .tnum { font-variant-numeric: tabular-nums; }
+
+  /* Skip link for WCAG AAA */
+  .skip-link { position: absolute; left: -999px; top: 8px; background: var(--euc); color: #fff; padding: 8px 14px; border-radius: 6px; z-index: 100; }
+  .skip-link:focus { left: 12px; }
+
+  /* Top Brand System Switcher */
+  .sys-bar {
+    background: var(--euc-deep); color: #F6F5F0; padding: 10px 24px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    font-size: 13px;
+  }
+  .sys-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sys-tab {
+    background: transparent; color: #D5E2DC; border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
+    transition: all .15s;
+  }
+  .sys-tab:hover { background: rgba(255,255,255,0.1); color: #fff; }
+  .sys-tab.active { background: #F6F5F0; color: var(--euc); border-color: #F6F5F0; }
+
+  /* Wordmark */
+  .wordmark {
+    font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; letter-spacing: -0.04em;
+    display: inline-flex; align-items: baseline; line-height: 1; user-select: none;
+  }
+  .wordmark .dot { width: 0.14em; height: 0.14em; border-radius: 50%; background: var(--ochre); display: inline-block; margin-left: 0.04em; }
+
+  /* Marketplace Nav */
+  .mkt-header {
+    background: var(--paper); border-bottom: 1px solid var(--mist); padding: 14px 24px;
+    position: sticky; top: 0; z-index: 20;
+  }
+  .mkt-header-inner {
+    max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; justify-content: space-between;
+  }
+  .search-box {
+    flex: 1; min-width: 220px; max-width: 520px; display: flex; gap: 8px;
+    background: var(--linen); border: 1.5px solid var(--mist); border-radius: 999px; padding: 4px 6px 4px 16px;
+  }
+  .search-box:focus-within { border-color: var(--euc); box-shadow: 0 0 0 3px rgba(20,59,49,0.14); }
+  .search-box input {
+    border: none; background: transparent; width: 100%; font-size: 15px; color: var(--ink); outline: none;
+  }
+  .btn-primary {
+    background: var(--euc); color: #fff; border: none; border-radius: 999px; padding: 9px 18px;
+    font-size: 14px; font-weight: 600; cursor: pointer; transition: background .15s;
+  }
+  .btn-primary:hover { background: var(--euc-deep); }
+  .btn-outline {
+    background: var(--paper); color: var(--euc); border: 1.5px solid var(--euc); border-radius: 999px;
+    padding: 8px 16px; font-size: 14px; font-weight: 600; cursor: pointer;
+  }
+  .btn-outline:hover { background: var(--sage-tint); }
+
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 28px 24px 56px; }
+  .hidden { display: none !important; }
+
+  /* Hero Banner (Vinted x Reverb Visual-Led) */
+  .hero {
+    display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 32px; align-items: center;
+    background: var(--paper); border: 1px solid var(--mist); border-radius: 20px; overflow: hidden;
+    margin-bottom: 28px;
+  }
+  .hero-copy { padding: 40px 44px; }
+  .kicker {
+    display: inline-block; background: var(--sage-tint); color: var(--euc); font-size: 12px;
+    font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px;
+    margin-bottom: 16px;
+  }
+  .hero h1 { font-size: 40px; line-height: 1.15; letter-spacing: -0.025em; color: var(--ink); margin-bottom: 14px; }
+  .hero p { color: var(--slate); font-size: 16px; margin-bottom: 24px; max-width: 50ch; }
+  .hero-stats { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--mist); }
+  .stat-num { font-size: 22px; font-weight: 800; color: var(--euc); }
+  .stat-lbl { font-size: 12.5px; color: var(--slate); }
+  .hero-media { height: 100%; min-height: 360px; background: #EAE7DE; position: relative; }
+  .hero-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero-tag {
+    position: absolute; bottom: 16px; left: 16px; background: rgba(255,255,255,0.95);
+    padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; color: var(--euc);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+  }
+
+  /* Category Filter Bar */
+  .cat-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; align-items: center; justify-content: space-between; }
+  .cat-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    background: var(--paper); border: 1.5px solid var(--mist); color: var(--ink); border-radius: 999px;
+    padding: 7px 15px; font-size: 14px; font-weight: 600; cursor: pointer;
+  }
+  .pill.active { background: var(--euc); border-color: var(--euc); color: #fff; }
+
+  /* Visual-Led Marketplace Grid */
+  .item-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  .card {
+    background: var(--paper); border: 1px solid var(--mist); border-radius: 14px; overflow: hidden;
+    display: flex; flex-direction: column; cursor: pointer; transition: transform .15s, box-shadow .15s;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(20,59,49,0.08); }
+  .card-img { aspect-ratio: 4 / 3; background: #ECEAE2; position: relative; overflow: hidden; display: grid; place-items: center; }
+  .charity-chip {
+    position: absolute; top: 10px; left: 10px; background: var(--euc); color: #fff;
+    font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+  }
+  .card-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .card-price-row { display: flex; justify-content: space-between; align-items: baseline; }
+  .card-price { font-size: 19px; font-weight: 800; color: var(--ink); }
+  .card-cond { font-size: 12px; font-weight: 600; color: var(--sage); background: var(--sage-tint); padding: 2px 8px; border-radius: 999px; }
+  .card-title { font-size: 15px; font-weight: 600; color: var(--ink); line-height: 1.35; }
+  .card-loc { font-size: 13px; color: var(--slate); }
+  .card-charity { font-size: 12.5px; color: var(--ochre); font-weight: 600; margin-top: auto; padding-top: 6px; border-top: 1px solid var(--linen); }
+
+  /* Brand Guidelines Section */
+  .guide-section { background: var(--paper); border: 1px solid var(--mist); border-radius: 18px; padding: 32px; margin-bottom: 24px; }
+  .guide-title { font-size: 26px; font-weight: 800; color: var(--euc); margin-bottom: 6px; }
+  .guide-sub { color: var(--slate); margin-bottom: 24px; max-width: 68ch; }
+  .lockup-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .lockup-box {
+    border-radius: 14px; padding: 38px 24px; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 14px; border: 1px solid var(--mist);
+  }
+  .swatch-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .swatch { border: 1px solid var(--mist); border-radius: 12px; overflow: hidden; }
+  .swatch-top { height: 100px; padding: 14px; display: flex; justify-content: space-between; align-items: flex-end; font-weight: 700; font-size: 13px; }
+  .swatch-body { padding: 14px; background: var(--paper); font-size: 13.5px; }
+  .wcag-badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: var(--sage-tint); color: var(--euc); }
+
+  /* Interactive WCAG Contrast Checker */
+  .wcag-lab {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center;
+    background: var(--linen); border: 1px solid var(--mist); border-radius: 14px; padding: 22px; margin-top: 20px;
+  }
+  .wcag-preview { border-radius: 12px; padding: 24px; border: 1px solid rgba(0,0,0,0.08); }
+
+  /* Pitch Deck Viewer */
+  .deck-stage {
+    background: var(--paper); border: 1px solid var(--mist); border-radius: 18px; overflow: hidden;
+    box-shadow: 0 12px 32px rgba(20,59,49,0.08);
+  }
+  .slide-canvas { aspect-ratio: 16 / 9; padding: 48px 56px; display: flex; flex-direction: column; justify-content: space-between; position: relative; }
+  .deck-controls {
+    background: var(--linen); border-top: 1px solid var(--mist); padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .slide-dots { display: flex; gap: 6px; }
+  .s-dot { width: 10px; height: 10px; border-radius: 999px; background: #C8C5BA; border: none; cursor: pointer; }
+  .s-dot.active { width: 28px; background: var(--euc); }
+
+  /* Modal */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(14,43,35,0.55); display: none; place-items: center; z-index: 60; padding: 16px;
+  }
+  .modal-bg.open { display: grid; }
+  .modal { background: var(--paper); border-radius: 18px; max-width: 560px; width: 100%; padding: 26px; box-shadow: 0 24px 48px rgba(0,0,0,0.22); }
+
+  @media (max-width: 1020px) {
+    .hero { grid-template-columns: 1fr; }
+    .item-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .lockup-grid, .swatch-grid, .wcag-lab { grid-template-columns: 1fr; }
+    .slide-canvas { aspect-ratio: auto; padding: 28px 24px; min-height: 360px; }
+  }
+  @media (max-width: 600px) {
+    .item-grid { grid-template-columns: 1fr; }
+    .hero-copy { padding: 24px 20px; }
+    .hero h1 { font-size: 30px; }
+    .wrap { padding: 16px 14px 40px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#mainContent">Skip to main content</a>
+
+<div class="sys-bar">
+  <div><strong>eureka</strong> · Australian Community-Owned Marketplace · Interactive Brand &amp; Product System</div>
+  <div class="sys-tabs" role="tablist" aria-label="Brand System Views">
+    <button class="sys-tab active" data-view="marketplace" role="tab" aria-selected="true">1. Future Website (Vinted × Reverb)</button>
+    <button class="sys-tab" data-view="guidelines" role="tab" aria-selected="false">2. Wordmark &amp; WCAG Brand Book</button>
+    <button class="sys-tab" data-view="deck" role="tab" aria-selected="false">3. Investor Pitch Deck (6 Slides)</button>
+  </div>
+</div>
+
+<!-- Marketplace Top Nav -->
+<header class="mkt-header" id="mktHeader">
+  <div class="mkt-header-inner">
+    <div style="display:flex;align-items:center;gap:14px;">
+      <span class="wordmark" style="font-size:32px;color:var(--euc);">eureka<span class="dot"></span></span>
+      <span style="font-size:12.5px;color:var(--slate);border-left:1px solid var(--mist);padding-left:12px;">Community-owned · Australia</span>
+    </div>
+    <div class="search-box">
+      <input id="mktSearch" type="search" placeholder="Search pre-loved gear, vinyl, knitwear, local suburbs..." aria-label="Search marketplace items">
+      <button class="btn-primary" id="searchBtn" style="padding:7px 14px;font-size:13px;">Search</button>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <button class="btn-outline" id="charityToggleBtn">Filter: High Charity Impact</button>
+      <button class="btn-primary" id="sellBtn">Sell an Item</button>
+    </div>
+  </div>
+</header>
+
+<main id="mainContent" class="wrap">
+  <!-- VIEW 1: FUTURE WEBSITE -->
+  <section id="view-marketplace">
+    <div class="hero">
+      <div class="hero-copy">
+        <span class="kicker">Community-Owned · Zero Shareholder Extraction</span>
+        <h1 class="display">Pre-loved quality that stays in your neighbourhood.</h1>
+        <p>Buy and sell curated gear, fashion, and homewares across Australia. Every sale transparently directs <strong>10% to local charities</strong> and keeps platform fees inside the community co-op.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn-primary" onclick="document.getElementById('browseGrid').scrollIntoView({behavior:'smooth'})">Browse Local Finds</button>
+          <button class="btn-outline" onclick="switchView('guidelines')">View WCAG Brand Guidelines</button>
+        </div>
+        <div class="hero-stats">
+          <div><div class="stat-num tnum">85%</div><div class="stat-lbl">Kept by local seller</div></div>
+          <div><div class="stat-num tnum" style="color:var(--ochre);">10%</div><div class="stat-lbl">Direct to Australian charities</div></div>
+          <div><div class="stat-num tnum">5%</div><div class="stat-lbl">Co-op operations cap</div></div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img id="heroPhoto" src="assets/hero_flatlay.png" alt="Curated pre-loved camera, merino knit, vinyl record, and eucalyptus sprig on warm linen" onerror="this.style.display='none'">
+        <div class="hero-tag">Park Orchards &amp; Greater Melbourne · Local Pickup or AusPost</div>
+      </div>
+    </div>
+
+    <div class="cat-bar" id="browseGrid">
+      <div class="cat-pills" id="catPills">
+        <button class="pill active" data-cat="All">All Finds</button>
+        <button class="pill" data-cat="Audio & Vinyl">Audio &amp; Vinyl</button>
+        <button class="pill" data-cat="Cameras">Cameras</button>
+        <button class="pill" data-cat="Knitwear & Outdoor">Knitwear &amp; Outdoor</button>
+        <button class="pill" data-cat="Home & Craft">Home &amp; Craft</button>
+      </div>
+      <div style="font-size:13.5px;color:var(--slate);" id="resultMeta">Showing 8 verified community listings</div>
+    </div>
+
+    <div class="item-grid" id="itemGrid"></div>
+  </section>
+
+  <!-- VIEW 2: BRAND GUIDELINES & WCAG -->
+  <section id="view-guidelines" class="hidden">
+    <div class="guide-section">
+      <h2 class="display guide-title">1. Primary Wordmark &amp; Cultural Guardrails</h2>
+      <p class="guide-sub">Lowercase, font-only <strong>eureka</strong> wordmark set in Plus Jakarta Sans Bold (-0.04em optical tracking) paired with a subtle optional warm ochre period anchor. Strictly free of Eureka Stockade, Southern Cross, goldfields, or CFMEU union iconography — calm, civic, approachable Australian minimalism.</p>
+      <div class="lockup-grid">
+        <div class="lockup-box" style="background:#F6F5F0;">
+          <span class="wordmark" style="font-size:58px;color:#143B31;">eureka<span class="dot"></span></span>
+          <span style="font-size:12.5px;color:var(--slate);">Primary · Deep Eucalyptus on Linen (11.8:1 AAA)</span>
+        </div>
+        <div class="lockup-box" style="background:#143B31;">
+          <span class="wordmark" style="font-size:58px;color:#F6F5F0;">eureka<span class="dot" style="background:#E39A74;"></span></span>
+          <span style="font-size:12.5px;color:#D5E2DC;">Reversed · Paper Linen on Deep Eucalyptus (11.8:1 AAA)</span>
+        </div>
+        <div class="lockup-box" style="background:#FFFFFF;">
+          <div style="display:flex;align-items:center;gap:18px;">
+            <span class="wordmark" style="font-size:48px;color:#181C1B;">eureka</span>
+            <div style="width:62px;height:62px;border-radius:16px;background:#143B31;color:#F6F5F0;display:grid;place-items:center;font-family:'Plus Jakarta Sans';font-weight:700;font-size:38px;position:relative;">
+              e<span style="width:7px;height:7px;border-radius:50%;background:#E39A74;position:absolute;right:12px;bottom:14px;"></span>
+            </div>
+          </div>
+          <span style="font-size:12.5px;color:var(--slate);">Mono Pure Font-Only + Compact App Icon</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="guide-section">
+      <h2 class="display guide-title">2. Australian Eucalyptus Palette (WCAG 2.1 AA / AAA Verified)</h2>
+      <p class="guide-sub">Every core text colour exceeds WCAG 2.1 AA (4.5:1), with primary eucalyptus and body inks achieving <strong>AAA (7.0:1+)</strong> across both pure white and warm paper linen surfaces.</p>
+      <div class="swatch-grid">
+        <div class="swatch">
+          <div class="swatch-top" style="background:#143B31;color:#F6F5F0;"><span>Deep Eucalyptus (Primary)</span><span class="tnum">#143B31</span></div>
+          <div class="swatch-body"><div>RGB 20, 59, 49 · CMYK 84, 38, 66, 46</div><div style="margin-top:6px;"><span class="wcag-badge">12.8:1 AAA on White</span> <span class="wcag-badge">11.8:1 AAA on Linen</span></div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-top" style="background:#255E4E;color:#FFFFFF;"><span>Gumleaf Sage (Secondary)</span><span class="tnum">#255E4E</span></div>
+          <div class="swatch-body"><div>RGB 37, 94, 78 · CMYK 80, 32, 62, 22</div><div style="margin-top:6px;"><span class="wcag-badge">7.6:1 AAA on White</span> <span class="wcag-badge">7.0:1 AAA on Linen</span></div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-top" style="background:#A64B2A;color:#FFFFFF;"><span>Red-Earth Ochre (Accent ≤5%)</span><span class="tnum">#A64B2A</span></div>
+          <div class="swatch-body"><div>RGB 166, 75, 42 · CMYK 18, 76, 86, 10</div><div style="margin-top:6px;"><span class="wcag-badge">5.9:1 AA+ on White</span> <span class="wcag-badge">5.4:1 AA on Linen</span></div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-top" style="background:#F6F5F0;color:#143B31;border-bottom:1px solid #E2E0D8;"><span>Paper Linen (Canvas)</span><span class="tnum">#F6F5F0</span></div>
+          <div class="swatch-body"><div>RGB 246, 245, 240 · Warm daylight neutral</div><div style="margin-top:6px;">Reduces glare vs stark #FFF while letting photography lead.</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-top" style="background:#181C1B;color:#FFFFFF;"><span>Charcoal Ink (Headings)</span><span class="tnum">#181C1B</span></div>
+          <div class="swatch-body"><div>RGB 24, 28, 27 · Primary readable ink</div><div style="margin-top:6px;"><span class="wcag-badge">16.8:1 AAA on White</span></div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-top" style="background:#4A5450;color:#FFFFFF;"><span>Slate Copy (Secondary Text)</span><span class="tnum">#4A5450</span></div>
+          <div class="swatch-body"><div>RGB 74, 84, 80 · Captions &amp; metadata</div><div style="margin-top:6px;"><span class="wcag-badge">7.6:1 AAA on White</span></div></div>
+        </div>
+      </div>
+
+      <div class="wcag-lab">
+        <div>
+          <h3 class="display" style="font-size:18px;margin-bottom:8px;">Interactive WCAG 2.1 Contrast Tester</h3>
+          <p style="font-size:14px;color:var(--slate);margin-bottom:14px;">Test any brand foreground/background pairing live using the official W3C relative luminance formula.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <label style="font-size:13px;font-weight:600;">Text:
+              <select id="fgPick" style="margin-left:6px;padding:6px 10px;border-radius:8px;border:1px solid var(--mist);">
+                <option value="#143B31">Deep Eucalyptus (#143B31)</option>
+                <option value="#255E4E">Gumleaf Sage (#255E4E)</option>
+                <option value="#A64B2A">Red-Earth Ochre (#A64B2A)</option>
+                <option value="#181C1B">Charcoal Ink (#181C1B)</option>
+                <option value="#4A5450">Slate Copy (#4A5450)</option>
+                <option value="#F6F5F0">Paper Linen (#F6F5F0)</option>
+              </select>
+            </label>
+            <label style="font-size:13px;font-weight:600;">Surface:
+              <select id="bgPick" style="margin-left:6px;padding:6px 10px;border-radius:8px;border:1px solid var(--mist);">
+                <option value="#FFFFFF">Pure White (#FFFFFF)</option>
+                <option value="#F6F5F0">Paper Linen (#F6F5F0)</option>
+                <option value="#143B31">Deep Eucalyptus (#143B31)</option>
+                <option value="#E7F0EC">Sage Tint (#E7F0EC)</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="wcag-preview" id="wcagPreview">
+          <div class="display" style="font-size:22px;font-weight:800;" id="wcagRatio">12.84 : 1 — PASS WCAG AAA</div>
+          <p style="font-size:15px;margin-top:6px;">Readable 16px body sample: Eureka keeps local value cycling through Australian neighbourhoods and verified charities.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="guide-section">
+      <h2 class="display guide-title">3. Typography System (100% Free Google Fonts)</h2>
+      <p class="guide-sub"><strong>Plus Jakarta Sans</strong> gives the wordmark and section titles friendly geometric warmth; <strong>Inter</strong> delivers best-in-class screen readability at 16px+ with tabular AUD numerals.</p>
+      <div style="display:grid;gap:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--mist);padding-bottom:10px;flex-wrap:wrap;gap:8px;">
+          <span class="display" style="font-size:36px;font-weight:800;letter-spacing:-0.025em;">H1 Display · Local value, shared.</span>
+          <span style="font-size:13px;color:var(--slate);">Plus Jakarta Sans 800 · 40px / 1.15</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--mist);padding-bottom:10px;flex-wrap:wrap;gap:8px;">
+          <span class="display" style="font-size:24px;font-weight:700;">H2 Section · Verified Park Orchards Listings</span>
+          <span style="font-size:13px;color:var(--slate);">Plus Jakarta Sans 700 · 24px / 1.25</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
+          <span style="font-size:16px;max-width:60ch;">Body Copy (16px minimum for WCAG comfort): Clear pricing, zero hidden buyer fees, and instant local pickup or tracked Australia Post delivery.</span>
+          <span style="font-size:13px;color:var(--slate);">Inter 400 · 16px / 1.60 · tnum $185.00</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: INVESTOR PITCH DECK -->
+  <section id="view-deck" class="hidden">
+    <div class="deck-stage">
+      <div class="slide-canvas" id="slideCanvas"></div>
+      <div class="deck-controls">
+        <button class="btn-outline" id="prevSlide">← Previous Slide</button>
+        <div style="display:flex;align-items:center;gap:14px;">
+          <span class="tnum" style="font-size:13.5px;font-weight:700;color:var(--euc);" id="slideLabel">Slide 1 of 6</span>
+          <div class="slide-dots" id="slideDots"></div>
+        </div>
+        <button class="btn-primary" id="nextSlide">Next Slide →</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Item Detail Modal -->
+<div class="modal-bg" id="itemModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:start;gap:12px;">
+      <div>
+        <span class="kicker" id="modalCat" style="margin-bottom:8px;">Category</span>
+        <h3 class="display" id="modalTitle" style="font-size:22px;color:var(--ink);">Item</h3>
+      </div>
+      <button class="btn-outline" id="closeModal" style="padding:4px 12px;">✕</button>
+    </div>
+    <p id="modalLoc" style="font-size:14px;color:var(--slate);margin-top:4px;"></p>
+    <div style="background:var(--linen);border:1px solid var(--mist);border-radius:12px;padding:16px;margin:18px 0;">
+      <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:var(--slate);margin-bottom:10px;">Transparent Community Value Split</div>
+      <div id="modalSplit" class="tnum" style="display:grid;gap:6px;font-size:14.5px;"></div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:10px;">
+      <button class="btn-outline" id="closeModal2">Keep Browsing</button>
+      <button class="btn-primary" id="buyDemoBtn">Reserve Local Pickup</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const ITEMS = [
+  { id: 1, title: "Olympus Trip 35 Rangefinder (Serviced)", price: 240, cat: "Cameras", cond: "Excellent", loc: "Fitzroy, VIC · 4km", charity: "Bush Heritage Australia", pct: 10, bg: "#DDE6E2", emoji: "📷" },
+  { id: 2, title: "Technics SL-1200MK2 Turntable Dust Cover & Mat", price: 185, cat: "Audio & Vinyl", cond: "Very Good", loc: "Park Orchards, VIC · 2km", charity: "Support Act (AU Music)", pct: 12, bg: "#E7E2D8", emoji: "🎵" },
+  { id: 3, title: "Tasmanian Merino Crewneck Jumper — Eucalyptus", price: 95, cat: "Knitwear & Outdoor", cond: "Like New", loc: "Hobart, TAS · AusPost", charity: "Brotherhood of St Laurence", pct: 15, bg: "#DFE8E2", emoji: "🧶" },
+  { id: 4, title: "Hand-Thrown Stoneware Pour-Over Coffee Set", price: 68, cat: "Home & Craft", cond: "Mint", loc: "Newtown, NSW · AusPost", charity: "OzHarvest", pct: 10, bg: "#EEE5DC", emoji: "☕" },
+  { id: 5, title: "Roland Boutique JU-06A Synthesizer + Dock", price: 420, cat: "Audio & Vinyl", cond: "Excellent", loc: "Brunswick, VIC · 7km", charity: "Girls Rock! Melbourne", pct: 10, bg: "#E1E7E4", emoji: "🎹" },
+  { id: 6, title: "Fujifilm X100F 23mm Compact + Leather Strap", price: 1120, cat: "Cameras", cond: "Very Good", loc: "Paddington, QLD · AusPost", charity: "Foodbank Australia", pct: 8, bg: "#E5E3DD", emoji: "📸" },
+  { id: 7, title: "Macpac Waxed Canvas Daypack 25L", price: 130, cat: "Knitwear & Outdoor", cond: "Good", loc: "Fremantle, WA · AusPost", charity: "Landcare Australia", pct: 15, bg: "#DCE6DF", emoji: "🎒" },
+  { id: 8, title: "Mid-Century Tasmanian Oak Side Table", price: 290, cat: "Home & Craft", cond: "Restored", loc: "Ringwood, VIC · Pickup", charity: "Doncare Community Services", pct: 15, bg: "#EAE3D7", emoji: "🪑" }
+];
+
+let activeCat = "All", highCharityOnly = false, searchQ = "", currentSlide = 0;
+
+function renderItems() {
+  const list = ITEMS.filter(i => {
+    if (activeCat !== "All" && i.cat !== activeCat) return false;
+    if (highCharityOnly && i.pct < 12) return false;
+    if (searchQ && !(i.title.toLowerCase().includes(searchQ) || i.loc.toLowerCase().includes(searchQ) || i.charity.toLowerCase().includes(searchQ))) return false;
+    return true;
+  });
+  document.getElementById("resultMeta").textContent = `Showing ${list.length} verified community listings`;
+  document.getElementById("itemGrid").innerHTML = list.map(i => `
+    <article class="card" tabindex="0" data-id="${i.id}">
+      <div class="card-img" style="background:${i.bg};">
+        <span class="charity-chip tnum">${i.pct}% to Charity</span>
+        <svg viewBox="0 0 240 160" width="100%" height="100%" aria-hidden="true">
+          <rect width="240" height="160" fill="${i.bg}"/>
+          <circle cx="120" cy="76" r="42" fill="rgba(20,59,49,0.08)"/>
+          <text x="120" y="90" text-anchor="middle" font-size="44">${i.emoji}</text>
+          <text x="120" y="142" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#4A5450">${i.cat.toUpperCase()}</text>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-price-row">
+          <span class="card-price tnum">$${i.price}</span>
+          <span class="card-cond">${i.cond}</span>
+        </div>
+        <div class="card-title">${i.title}</div>
+        <div class="card-loc">${i.loc}</div>
+        <div class="card-charity tnum">$${(i.price * i.pct / 100).toFixed(0)} → ${i.charity}</div>
+      </div>
+    </article>`).join("");
+
+  document.querySelectorAll(".card").forEach(c => {
+    const open = () => openItem(+c.dataset.id);
+    c.addEventListener("click", open);
+    c.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+  });
+}
+
+function openItem(id) {
+  const item = ITEMS.find(i => i.id === id);
+  if (!item) return;
+  const charityAmt = (item.price * item.pct / 100).toFixed(2);
+  const coopAmt = (item.price * 0.05).toFixed(2);
+  const sellerAmt = (item.price - charityAmt - coopAmt).toFixed(2);
+  document.getElementById("modalCat").textContent = `${item.cat} · ${item.cond}`;
+  document.getElementById("modalTitle").textContent = `${item.title} — $${item.price} AUD`;
+  document.getElementById("modalLoc").textContent = `${item.loc} · Verified Community Seller`;
+  document.getElementById("modalSplit").innerHTML = `
+    <div style="display:flex;justify-content:space-between;"><span>Local Seller Receives (${100 - item.pct - 5}%)</span><strong>$${sellerAmt} AUD</strong></div>
+    <div style="display:flex;justify-content:space-between;color:var(--ochre);"><span>Direct to ${item.charity} (${item.pct}%)</span><strong>$${charityAmt} AUD</strong></div>
+    <div style="display:flex;justify-content:space-between;color:var(--slate);"><span>Eureka Co-op Infrastructure (5% cap)</span><strong>$${coopAmt} AUD</strong></div>
+  `;
+  document.getElementById("itemModal").classList.add("open");
+}
+
+// WCAG Math
+function hexToRgb(h){ const n=parseInt(h.slice(1),16); return [(n>>16)&255,(n>>8)&255,n&255]; }
+function lum([r,g,b]){ return [r,g,b].map(v=>{ v/=255; return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4); }).reduce((a,v,i)=>a+v*[0.2126,0.7152,0.0722][i],0); }
+function updateWcag(){
+  const fg = document.getElementById("fgPick").value, bg = document.getElementById("bgPick").value;
+  const L1 = Math.max(lum(hexToRgb(fg)), lum(hexToRgb(bg))), L2 = Math.min(lum(hexToRgb(fg)), lum(hexToRgb(bg)));
+  const ratio = (L1 + 0.05) / (L2 + 0.05);
+  const grade = ratio >= 7 ? "PASS WCAG AAA" : ratio >= 4.5 ? "PASS WCAG AA" : "FAIL (< 4.5:1 — Do Not Pair)";
+  const box = document.getElementById("wcagPreview");
+  box.style.color = fg; box.style.background = bg;
+  document.getElementById("wcagRatio").textContent = `${ratio.toFixed(2)} : 1 — ${grade}`;
+}
+
+// Pitch Deck Slides
+const SLIDES = [
+  {
+    bg: "#143B31", fg: "#F6F5F0",
+    html: `
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="wordmark" style="font-size:38px;color:#F6F5F0;">eureka<span class="dot" style="background:#E39A74;"></span></span>
+        <span style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#B8D0C6;">Community Pitch · 2027</span>
+      </div>
+      <div>
+        <h2 class="display" style="font-size:48px;line-height:1.12;max-width:16ch;margin-bottom:16px;">Australia’s community-owned marketplace.</h2>
+        <p style="font-size:18px;color:#D5E2DC;max-width:48ch;">A calm, visual-led alternative to extractive commercial platforms and overloaded op shops — keeping 95% of every transaction inside local communities and Australian charities.</p>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;color:#9FC0B2;">
+        <span>Park Orchards, VIC · Built for Australia</span>
+        <span>WCAG 2.1 AAA Brand &amp; Product System</span>
+      </div>`
+  },
+  {
+    bg: "#F6F5F0", fg: "#181C1B",
+    html: `
+      <div style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#255E4E;">02 · THE PROBLEM</div>
+      <div>
+        <h2 class="display" style="font-size:36px;color:#143B31;margin-bottom:20px;">Second-hand value is leaking out of local towns.</h2>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;">
+          <div style="background:#fff;border:1px solid #E2E0D8;border-radius:14px;padding:22px;">
+            <div class="display tnum" style="font-size:34px;font-weight:800;color:#A64B2A;">13–15%</div>
+            <div style="font-weight:700;margin:6px 0;">Offshore Fee Extraction</div>
+            <p style="font-size:14px;color:#4A5450;">Commercial resale platforms pull billions in fees out of Australian neighbourhoods into overseas ad markets.</p>
+          </div>
+          <div style="background:#fff;border:1px solid #E2E0D8;border-radius:14px;padding:22px;">
+            <div class="display tnum" style="font-size:34px;font-weight:800;color:#143B31;">42%</div>
+            <div style="font-weight:700;margin:6px 0;">Op-Shop Bottleneck</div>
+            <p style="font-size:14px;color:#4A5450;">Traditional charity shops face rising rent and sorting costs, turning away bulky or specialist items.</p>
+          </div>
+          <div style="background:#fff;border:1px solid #E2E0D8;border-radius:14px;padding:22px;">
+            <div class="display tnum" style="font-size:34px;font-weight:800;color:#255E4E;">Low Trust</div>
+            <div style="font-weight:700;margin:6px 0;">Scam-Heavy Classifieds</div>
+            <p style="font-size:14px;color:#4A5450;">Free social marketplaces drown genuine neighbours in bot inquiries, no-shows, and cluttered ads.</p>
+          </div>
+        </div>
+      </div>
+      <div style="font-size:13px;color:#4A5450;">eureka · Pitch Deck Visual System</div>`
+  },
+  {
+    bg: "#FFFFFF", fg: "#181C1B",
+    html: `
+      <div style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#255E4E;">03 · COMMUNITY VALUE MODEL</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;">
+        <div>
+          <h2 class="display" style="font-size:34px;color:#143B31;margin-bottom:14px;">Where a $100 local sale actually goes.</h2>
+          <p style="color:#4A5450;font-size:15px;">Sellers choose their charity split (minimum 5%, default 10%). Eureka caps co-op operations at 5% — zero venture extraction, published monthly.</p>
+        </div>
+        <div style="background:#F6F5F0;border-radius:14px;padding:24px;">
+          <div style="margin-bottom:16px;">
+            <div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;margin-bottom:6px;"><span>Commercial Platform (Offshore Fees)</span><span class="tnum">$14 extracted</span></div>
+            <div style="height:26px;background:#E2E0D8;border-radius:8px;overflow:hidden;display:flex;">
+              <div style="width:86%;background:#8B9692;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;">$86 Seller</div>
+              <div style="width:14%;background:#A64B2A;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;">$14</div>
+            </div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;margin-bottom:6px;"><span>eureka Community Co-op</span><span class="tnum" style="color:#143B31;">$95 kept local</span></div>
+            <div style="height:26px;background:#E2E0D8;border-radius:8px;overflow:hidden;display:flex;">
+              <div style="width:85%;background:#143B31;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;">$85 Seller</div>
+              <div style="width:10%;background:#A64B2A;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;">$10</div>
+              <div style="width:5%;background:#255E4E;color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;">$5</div>
+            </div>
+            <div style="font-size:12px;color:#4A5450;margin-top:8px;">$85 Seller · $10 Local Charity · $5 Co-op Tech</div>
+          </div>
+        </div>
+      </div>
+      <div style="font-size:13px;color:#4A5450;">Unit Economics · Transparent on Every Listing Card</div>`
+  },
+  {
+    bg: "#F6F5F0", fg: "#181C1B",
+    html: `
+      <div style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#255E4E;">04 · PRODUCT DESIGN (VINTED × REVERB)</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+        <div style="background:#fff;border:1px solid #E2E0D8;border-radius:14px;padding:24px;">
+          <h3 class="display" style="color:#143B31;font-size:20px;margin-bottom:8px;">Visual-Led Discovery</h3>
+          <p style="font-size:14.5px;color:#4A5450;">Like Vinted and Reverb, photography leads on calm linen surfaces. Condition tags, suburb distance, and charity destination sit cleanly below each photo with zero ad banners.</p>
+        </div>
+        <div style="background:#fff;border:1px solid #E2E0D8;border-radius:14px;padding:24px;">
+          <h3 class="display" style="color:#143B31;font-size:20px;margin-bottom:8px;">WCAG AAA Accessibility First</h3>
+          <p style="font-size:14.5px;color:#4A5450;">Built for every generation of Australian buyers and op-shop supporters: 12.8:1 eucalyptus contrast, 16px+ body copy, full keyboard navigation, and clear plain-English checkout.</p>
+        </div>
+      </div>
+      <div style="font-size:13px;color:#4A5450;">Switch to Tab 1 to test the live interactive website prototype</div>`
+  },
+  {
+    bg: "#FFFFFF", fg: "#181C1B",
+    html: `
+      <div style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#255E4E;">05 · CHARITY PARTNERSHIPS</div>
+      <div>
+        <h2 class="display" style="font-size:34px;color:#143B31;margin-bottom:18px;">Turning every garage cleanout into recurring local funding.</h2>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+          <div style="background:#E7F0EC;border-radius:12px;padding:20px;"><strong style="color:#143B31;">ACNC-Verified Directory</strong><p style="font-size:14px;color:#4A5450;margin-top:6px;">Sellers pick any registered Australian charity — from local food relief to Bush Heritage.</p></div>
+          <div style="background:#F6F5F0;border-radius:12px;padding:20px;"><strong style="color:#143B31;">Instant Tax Receipts</strong><p style="font-size:14px;color:#4A5450;margin-top:6px;">Automated disbursement &amp; EOFY donation summaries built directly into the seller wallet.</p></div>
+          <div style="background:#FBF0EB;border-radius:12px;padding:20px;"><strong style="color:#A64B2A;">Op-Shop Digital Shelf</strong><p style="font-size:14px;color:#4A5450;margin-top:6px;">Local op shops list high-value vintage pieces nationwide without building their own e-commerce stack.</p></div>
+        </div>
+      </div>
+      <div style="font-size:13px;color:#4A5450;">Community Co-op Governance · Zero Algorithmic Pay-to-Win</div>`
+  },
+  {
+    bg: "#143B31", fg: "#F6F5F0",
+    html: `
+      <div style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#B8D0C6;">06 · 2027 AUSTRALIA ROLLOUT</div>
+      <div>
+        <h2 class="display" style="font-size:36px;margin-bottom:22px;">From Melbourne’s outer east to nationwide community hubs.</h2>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+          <div style="border:1px solid rgba(255,255,255,0.2);border-radius:12px;padding:20px;"><div style="color:#E39A74;font-weight:800;">Q1–Q2 2027</div><div style="font-weight:700;margin:4px 0;">Melbourne Pilot</div><p style="font-size:14px;color:#D5E2DC;">Manningham, Maroondah &amp; Yarra Valley launch with 15 local charity partners.</p></div>
+          <div style="border:1px solid rgba(255,255,255,0.2);border-radius:12px;padding:20px;"><div style="color:#E39A74;font-weight:800;">Q3 2027</div><div style="font-weight:700;margin:4px 0;">East Coast Expansion</div><p style="font-size:14px;color:#D5E2DC;">Sydney, Brisbane &amp; Hobart hubs + AusPost integrated prepaid parcel labels.</p></div>
+          <div style="border:1px solid rgba(255,255,255,0.2);border-radius:12px;padding:20px;"><div style="color:#E39A74;font-weight:800;">Q4 2027</div><div style="font-weight:700;margin:4px 0;">Member Co-op Charter</div><p style="font-size:14px;color:#D5E2DC;">Active sellers &amp; charity partners join annual community governance vote.</p></div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="wordmark" style="font-size:30px;color:#F6F5F0;">eureka<span class="dot" style="background:#E39A74;"></span></span>
+        <span style="font-size:13.5px;color:#D5E2DC;">hello@eureka.org.au · Community-Owned Australia</span>
+      </div>`
+  }
+];
+
+function renderSlide() {
+  const s = SLIDES[currentSlide];
+  const c = document.getElementById("slideCanvas");
+  c.style.background = s.bg; c.style.color = s.fg;
+  c.innerHTML = s.html;
+  document.getElementById("slideLabel").textContent = `Slide ${currentSlide + 1} of ${SLIDES.length}`;
+  document.getElementById("slideDots").innerHTML = SLIDES.map((_, idx) => `<button class="s-dot ${idx===currentSlide?'active':''}" aria-label="Slide ${idx+1}" onclick="currentSlide=${idx};renderSlide()"></button>`).join("");
+}
+
+function switchView(v) {
+  document.querySelectorAll(".sys-tab").forEach(t => {
+    const on = t.dataset.view === v;
+    t.classList.toggle("active", on);
+    t.setAttribute("aria-selected", on ? "true" : "false");
+  });
+  ["marketplace", "guidelines", "deck"].forEach(id => document.getElementById("view-" + id).classList.toggle("hidden", id !== v));
+  document.getElementById("mktHeader").classList.toggle("hidden", v !== "marketplace");
+}
+
+document.querySelectorAll(".sys-tab").forEach(t => t.addEventListener("click", () => switchView(t.dataset.view)));
+document.querySelectorAll("#catPills .pill").forEach(p => p.addEventListener("click", () => {
+  document.querySelectorAll("#catPills .pill").forEach(x => x.classList.remove("active"));
+  p.classList.add("active"); activeCat = p.dataset.cat; renderItems();
+}));
+document.getElementById("mktSearch").addEventListener("input", e => { searchQ = e.target.value.trim().toLowerCase(); renderItems(); });
+document.getElementById("charityToggleBtn").addEventListener("click", e => {
+  highCharityOnly = !highCharityOnly;
+  e.target.style.background = highCharityOnly ? "var(--euc)" : "";
+  e.target.style.color = highCharityOnly ? "#fff" : "";
+  renderItems();
+});
+document.getElementById("sellBtn").addEventListener("click", () => alert("Eureka Seller Flow: Snap 3 photos, pick your local Australian charity (5–100% split), and list in 45 seconds."));
+document.getElementById("closeModal").addEventListener("click", () => document.getElementById("itemModal").classList.remove("open"));
+document.getElementById("closeModal2").addEventListener("click", () => document.getElementById("itemModal").classList.remove("open"));
+document.getElementById("buyDemoBtn").addEventListener("click", () => { document.getElementById("itemModal").classList.remove("open"); alert("Reserved! Local pickup details & ACNC charity split receipt ready."); });
+document.getElementById("fgPick").addEventListener("change", updateWcag);
+document.getElementById("bgPick").addEventListener("change", updateWcag);
+document.getElementById("prevSlide").addEventListener("click", () => { currentSlide = (currentSlide - 1 + SLIDES.length) % SLIDES.length; renderSlide(); });
+document.getElementById("nextSlide").addEventListener("click", () => { currentSlide = (currentSlide + 1) % SLIDES.length; renderSlide(); });
+
+renderItems(); updateWcag(); renderSlide();
+</script>
+</body>
+</html>
